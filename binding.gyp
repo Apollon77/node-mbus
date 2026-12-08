@@ -1,4 +1,33 @@
 {
+    'target_defaults': {
+        'conditions': [
+            ['OS=="win"', {
+                'msvs_settings': {
+                    'VCCLCompilerTool': {
+                        'AdditionalOptions!': [
+                            '-flto=full',
+                            '-flto=thin'
+                        ]
+                    },
+                    'VCLibrarianTool': {
+                        'AdditionalOptions!': [
+                            '-flto=full',
+                            '-flto=thin'
+                        ]
+                    },
+                    'VCLinkerTool': {
+                        'AdditionalOptions!': [
+                            '-flto=full',
+                            '-flto=thin'
+                        ],
+                        'AdditionalOptions/': [
+                            ['exclude', '^/opt:lldltojobs=']
+                        ]
+                    }
+                }
+            }]
+        ]
+    },
 	'targets': [
 		{
 			'target_name': 'mbus',
