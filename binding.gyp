@@ -18,8 +18,10 @@
                     'VCLinkerTool': {
                         'AdditionalOptions!': [
                             '-flto=full',
-                            '-flto=thin',
-                            '/opt:lldltojobs=2'
+                            '-flto=thin'
+                        ],
+                        'AdditionalOptions/': [
+                            ['exclude', '^/opt:lldltojobs=']
                         ]
                     }
                 }

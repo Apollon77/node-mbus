@@ -113,27 +113,13 @@ jobs:
       - name: Install mbus Library
         run: npm run prepare
 
-      - name: patch node gyp on windows to support Visual Studio 2019
-        if: matrix.os == 'windows-latest'
-        shell: powershell
-        run: |
-          npm install --global node-gyp@latest
-          npm prefix -g | % {npm config set node_gyp "$_\node_modules\node-gyp\bin\node-gyp.js"}
-
       - name: get IPv6 address
         if: startsWith(runner.OS, 'Windows')
         shell: powershell
         run: |
           Get-NetIPAddress -AddressFamily IPV6     
 
-      - name: Install Dependencies (Windows)
-        if: runner.os == 'Windows'
-        env:
-          GYP_DEFINES: enable_lto=false enable_thin_lto=false lto_jobs=
-        run: npm ci
-
       - name: Install Dependencies
-        if: runner.os != 'Windows'
         run: npm ci
 
       - name: Run local tests
